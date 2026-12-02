@@ -9,9 +9,10 @@ import { gridText, readPuzzle } from './puzzle.mjs';
 const IN = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const OUT = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// Work is counted in line solves. The whole-set wall is 60 s on one CPU; measured throughput is about
-// 45 line solves per millisecond here, so a whole-set ceiling of 1,600,000 keeps a wide margin.
-const CEILING = 1_600_000;
+// Work is counted in line solves, never the clock, so two runs write identical bytes. The whole set must
+// finish inside 60 s on one CPU in the grading sandbox; measured here is roughly 45 line solves per ms,
+// and a ceiling of 900,000 leaves more than half the wall unused as margin on a slower box.
+const CEILING = 900_000;
 let spent = 0;
 
 const ids = readdirSync(IN).sort();
